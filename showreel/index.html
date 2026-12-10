@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Pixel & Paper showreel</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Geist"; src: url("assets/fonts/geist.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; }
+      :root { --ground: #050807; --deep: #123A2B; --green: #357B5F; --light: #8FE0B8; --cut: #FF5A45; --ink: #F4F6F3; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: absolute; inset: 0; overflow: hidden; color: var(--ink); font-family: "Geist", sans-serif; }
+      .abs { position: absolute; left: 0; top: 0; }
+      #bg { inset: 0; overflow: hidden; background: var(--ground); }
+      .beam { position: absolute; border-radius: 50%; }
+      #b1 { width: 2100px; height: 900px; left: 120px; top: -520px; background: radial-gradient(closest-side, #A9F0CC 0%, #58B88C 18%, #2A7A58 42%, rgba(18,58,43,.55) 68%, rgba(5,8,7,0) 100%); }
+      #b2 { width: 2300px; height: 960px; left: -420px; top: 640px; background: radial-gradient(closest-side, #8FE0B8 0%, #439C75 20%, #22664A 45%, rgba(18,58,43,.5) 70%, rgba(5,8,7,0) 100%); }
+      #grain { inset: 0; opacity: .22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 -.1'/%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23n)'/%3E%3C/svg%3E"); }
+      #black { inset: 0; background: #000; opacity: 0; }
+      .w { font-size: 104px; line-height: 124px; letter-spacing: -.035em; white-space: nowrap; opacity: 0; }
+      #strike { width: 208px; height: 8px; background: var(--cut); opacity: 0; transform-origin: 0 50%; }
+      #sel { width: 178px; height: 116px; background: rgba(143,224,184,.2); opacity: 0; transform-origin: 0 50%; }
+      .hd { width: 5px; height: 152px; background: var(--light); opacity: 0; }
+      .hd::after { content: ""; position: absolute; left: -12.5px; border: 15px solid transparent; }
+      #h1::after { top: -14px; border-top: 20px solid var(--light); border-bottom: 0; }
+      #h2::after { bottom: -14px; border-bottom: 20px solid var(--light); border-top: 0; }
+      .ic { width: 64px; height: 64px; opacity: 0; }
+      .ic svg { position: absolute; inset: 0; width: 64px; height: 64px; fill: var(--ink); opacity: 0; }
+      #dot { width: 16px; height: 16px; border-radius: 50%; background: var(--ink); opacity: 0; }
+      #wheel { left: -140px; top: 540px; width: 0; height: 0; }
+      .wi { position: absolute; left: 0; top: -62px; height: 124px; line-height: 124px; font-size: 104px; font-weight: 300; letter-spacing: -.035em; white-space: nowrap; padding-left: 920px; transform-origin: 0 50%; opacity: 0; }
+      #stage { inset: 0; perspective: 2300px; perspective-origin: 50% 46%; }
+      #ring, #tilt { position: absolute; left: 960px; top: 540px; width: 0; height: 0; transform-style: preserve-3d; }
+      #tilt { left: 0; top: 0; }
+      .card { position: absolute; left: -210px; top: -271px; width: 420px; height: 542px; border-radius: 36px; overflow: hidden; background: #0D1411; backface-visibility: visible; }
+      .card video { position: absolute; inset: 0; width: 420px; height: 542px; object-fit: cover; }
+      .px { background: var(--ink); opacity: 0; }
+      #sym { left: 0; top: 0; width: 94px; height: 62px; transform-origin: 0 0; }
+      #word { font-family: "Instrument Serif", serif; font-style: italic; font-size: 170px; line-height: 204px; white-space: nowrap; letter-spacing: -.01em; left: 692px; top: 400px; padding-right: 30px; clip-path: inset(0 100% 0 0); }
+      #trim { width: 5px; height: 170px; background: var(--light); opacity: 0; top: 418px; left: 692px; }
+      #tag { left: 0; width: 1920px; text-align: center; top: 660px; font-size: 40px; line-height: 52px; letter-spacing: -.015em; color: #C9D6CF; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.6" data-width="1920" data-height="1080">
+      <div id="bg" class="abs" data-layout-ignore><div id="b1" class="beam"></div><div id="b2" class="beam"></div></div>
+      <div id="black" class="abs" data-layout-ignore></div>
+
+      <div id="sel" class="abs" data-layout-ignore></div><div id="h1" class="abs hd" data-layout-ignore></div><div id="h2" class="abs hd" data-layout-ignore></div>
+      <div id="w-every" class="abs w">Every</div><div id="w-long" class="abs w">long</div><div id="w-story" class="abs w">story</div><div id="w-needs" class="abs w">needs</div><div id="w-a" class="abs w">a</div><div id="w-comma" class="abs w">,</div>
+      <div id="w-cut" class="abs w">cut</div>
+      <div id="strike" class="abs"></div>
+      <div id="w-and" class="abs w">and</div><div id="w-yes" class="abs w">yes,</div><div id="w-we" class="abs w">we</div><div id="w-make" class="abs w">make</div><div id="w-the" class="abs w">the</div>
+      <div id="dot" class="abs"></div>
+      <div id="icons"></div>
+      <div id="wheel" class="abs" data-layout-allow-overflow data-layout-allow-overlap></div>
+
+      <div id="stage" class="abs" data-layout-ignore><div id="ring"><div id="tilt">
+        <div class="card"><video id="c1" class="clip" src="assets/clips/ganesh26.mp4" data-start="11.4" data-duration="5.7" data-track-index="1" muted playsinline></video></div>
+        <div class="card"><video id="c2" class="clip" src="assets/clips/explainer.mp4" data-start="11.4" data-duration="5.7" data-track-index="2" muted playsinline></video></div>
+        <div class="card"><video id="c3" class="clip" src="assets/clips/tanmay.mp4" data-start="11.4" data-duration="5.7" data-track-index="3" muted playsinline></video></div>
+        <div class="card"><video id="c4" class="clip" src="assets/clips/korii.mp4" data-start="11.4" data-duration="5.7" data-track-index="4" muted playsinline></video></div>
+        <div class="card"><video id="c5" class="clip" src="assets/clips/life.mp4" data-start="11.4" data-duration="5.7" data-track-index="5" muted playsinline></video></div>
+        <div class="card"><video id="c6" class="clip" src="assets/clips/meghana.mp4" data-start="11.4" data-duration="5.7" data-track-index="6" muted playsinline></video></div>
+        <div class="card"><video id="c7" class="clip" src="assets/clips/outreach.mp4" data-start="11.4" data-duration="5.7" data-track-index="7" muted playsinline></video></div>
+        <div class="card"><video id="c8" class="clip" src="assets/clips/thisisus.mp4" data-start="11.4" data-duration="5.7" data-track-index="8" muted playsinline></video></div>
+      </div></div></div>
+
+      <div id="sym" class="abs" data-layout-ignore></div>
+      <div id="word" class="abs" data-layout-allow-overflow>Pixel&amp;Paper</div>
+      <div id="trim" class="abs" data-layout-ignore></div>
+      <div id="tag" class="abs">We find the story in your footage.</div>
+      <div id="grain" class="abs" data-layout-ignore></div>
+
+      <audio id="s-riser1" src="assets/sfx/riser.mp3" data-start="7.65" data-duration="4.8" data-track-index="20" data-volume="0.1"></audio>
+      <audio id="s-riser2" src="assets/sfx/riser.mp3" data-start="13.95" data-duration="4.6" data-track-index="20" data-volume="0.15"></audio>
+      <audio id="s-p0" src="assets/sfx/click-soft.mp3" data-start="3.85" data-track-index="22" data-volume="0.5"></audio>
+      <audio id="s-p1" src="assets/sfx/click-soft.mp3" data-start="4.2" data-track-index="22" data-volume="0.5"></audio>
+      <audio id="s-p2" src="assets/sfx/click-soft.mp3" data-start="4.6" data-track-index="22" data-volume="0.5"></audio>
+      <audio id="s-p3" src="assets/sfx/click-soft.mp3" data-start="5.35" data-track-index="22" data-volume="0.5"></audio>
+      <audio id="s-k1" src="assets/sfx/key-press.mp3" data-start="0.15" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="s-k2" src="assets/sfx/key-press.mp3" data-start="0.65" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="s-k3" src="assets/sfx/key-press.mp3" data-start="1.25" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="s-strike" src="assets/sfx/whoosh-short.mp3" data-start="1.78" data-track-index="21" data-volume="0.6"></audio>
+      <audio id="s-sel" src="assets/sfx/click-soft.mp3" data-start="2.8" data-track-index="21" data-volume="0.8"></audio>
+      <audio id="s-slide" src="assets/sfx/whoosh-short.mp3" data-start="6.75" data-track-index="21" data-volume="0.5"></audio>
+      <audio id="s-t1" src="assets/sfx/click-soft.mp3" data-start="8.1" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="s-t2" src="assets/sfx/click-soft.mp3" data-start="8.58" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="s-t3" src="assets/sfx/click-soft.mp3" data-start="9.06" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="s-t4" src="assets/sfx/click-soft.mp3" data-start="9.54" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="s-t5" src="assets/sfx/click-soft.mp3" data-start="10.02" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="s-t6" src="assets/sfx/click-soft.mp3" data-start="10.5" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="s-t7" src="assets/sfx/click-soft.mp3" data-start="10.98" data-track-index="22" data-volume="0.6"></audio>
+      <audio id="s-up" src="assets/sfx/whoosh.mp3" data-start="11.5" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="s-out" src="assets/sfx/whoosh.mp3" data-start="16.35" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="s-hit" src="assets/sfx/impact-bass-1.mp3" data-start="17.85" data-track-index="21" data-volume="0.22"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const Y = 478, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+      const appear = (id, x, t) => {
+        tl.set(id, { x, y: Y }, 0);
+        tl.fromTo(id, { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power2.out" }, t);
+      };
+
+      // light drifts slowly behind everything
+      tl.fromTo("#b1", { rotation: -16, x: -160, y: -40 }, { rotation: 4, x: 220, y: 50, duration: 21.6, ease: "sine.inOut" }, 0);
+      tl.fromTo("#b2", { rotation: 20, x: 160, y: 60 }, { rotation: 2, x: 520, y: -30, duration: 21.6, ease: "sine.inOut" }, 0);
+
+      // 1. the sentence, and the word that gets cut
+      appear("#w-every", 316, 0.15); appear("#w-long", 593, 0.4); appear("#w-story", 811, 0.65); appear("#w-needs", 1065, 0.88); appear("#w-a", 1363, 1.08); appear("#w-cut", 1440, 1.25); appear("#w-comma", 1586, 1.25);
+      tl.set("#strike", { x: 588, y: Y + 66, scaleX: 0, opacity: 1 }, 1.7);
+      tl.to("#strike", { scaleX: 1, duration: 0.22, ease: "power3.inOut" }, 1.72);
+      tl.to(["#w-long", "#strike"], { opacity: 0, duration: 0.16, ease: "power2.in" }, 2.12);
+      tl.to("#w-long", { filter: "blur(10px)", duration: 0.16 }, 2.12);
+      const shift = { duration: 0.55, ease: "expo.inOut" };
+      tl.to("#w-every", { x: 425, ...shift }, 2.12); tl.to("#w-story", { x: 702, ...shift }, 2.12); tl.to("#w-needs", { x: 956, ...shift }, 2.12); tl.to("#w-a", { x: 1254, ...shift }, 2.12); tl.to("#w-cut", { x: 1331, ...shift }, 2.12); tl.to("#w-comma", { x: 1477, ...shift }, 2.12);
+      // trim handles close on "cut"
+      tl.set("#sel", { x: 1322, y: Y + 8 }, 0); tl.set(["#h1", "#h2"], { y: Y - 8 }, 0);
+      tl.fromTo("#h1", { x: 1180, opacity: 0 }, { x: 1319, opacity: 1, duration: 0.42, ease: "expo.out" }, 2.72);
+      tl.fromTo("#h2", { x: 1640, opacity: 0 }, { x: 1500, opacity: 1, duration: 0.42, ease: "expo.out" }, 2.72);
+      tl.fromTo("#sel", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: "expo.out" }, 2.86);
+      tl.to("#w-cut", { color: "#8FE0B8", duration: 0.2 }, 2.86);
+      tl.to(["#h1", "#h2", "#sel"], { opacity: 0, duration: 0.2 }, 3.5);
+      tl.to("#w-cut", { color: "#F4F6F3", duration: 0.3 }, 3.6);
+
+      // 2. the words become tools
+      const art = [
+        '<path d="M12 8h10l30 38-8 10L12 18z"/><path d="M52 8H42L12 46l8 10 32-38z" opacity=".55"/>',
+        '<path d="M14 8l38 24-17 3-9 17z"/>',
+        '<path d="M16 8l38 24-38 24z"/>',
+        '<path d="M10 10h44v12h-6v-6H37v34h6v6H21v-6h6V16H16v6h-6z"/>',
+        '<path d="M6 26h6v12H6zM18 14h6v36h-6zM30 22h6v20h-6zM42 8h6v48h-6zM54 24h6v16h-6z"/>',
+        '<path d="M32 6l26 26-26 26L6 32z"/>',
+        '<path fill-rule="evenodd" d="M4 12h56v40H4zM10 18v28h44V18zM14 34h16v6H14zM34 34h16v6H34z"/>',
+        '<path d="M42 6l16 16-34 34H8V40z"/>',
+        '<path fill-rule="evenodd" d="M26 6a20 20 0 0 1 16 32l16 16-6 6-16-16A20 20 0 1 1 26 6zm0 8a12 12 0 1 0 0 24 12 12 0 0 0 0-24z"/>',
+        '<path d="M6 8h14v48H6zM26 8h32v22H26zM26 36h32v20H26z"/>',
+      ];
+      const rows = [[0, 1, 2, 3].map((i) => [700 + i * 92, 404]), [0, 1, 2, 3].map((i) => [946 + i * 92, 612])];
+      const host = $("#icons");
+      rows.forEach((r, ri) => r.forEach(([x, y], i) => {
+        const el = document.createElement("div"); el.className = "abs ic"; el.id = `ic-${ri}-${i}`;
+        el.innerHTML = [0, 1, 2, 3, 4].map((k) => `<svg viewBox="0 0 64 64">${art[(i * 3 + ri * 2 + k * 7) % art.length]}</svg>`).join("");
+        host.appendChild(el);
+        const t = 3.72 + (ri ? 0.3 : 0) + i * 0.08, id = `#${el.id}`;
+        tl.fromTo(id, { x, y: y + (ri ? -50 : 50), opacity: 0 }, { x, y, opacity: 1, duration: 0.35, ease: "expo.out" }, t);
+        const sv = [...el.children];
+        sv.forEach((s, k) => { tl.set(s, { opacity: 1 }, t + k * 0.24); if (k < 4) tl.set(s, { opacity: 0 }, t + (k + 1) * 0.24); });
+        // rows trade places
+        tl.to(id, { x: x + (ri ? -330 : 330), duration: 0.7, ease: "expo.inOut" }, 4.55 + (ri ? i : 3 - i) * 0.06);
+        tl.to(id, { opacity: 0, y: y + (ri ? 40 : -40), duration: 0.22, ease: "power2.in" }, 5.35 + i * 0.06);
+      }));
+      const fly = (id, t, dy) => tl.to(id, { y: Y + dy, opacity: 0, filter: "blur(8px)", duration: 0.28, ease: "power2.in" }, t);
+      fly("#w-every", 3.62, -70); fly("#w-story", 3.7, -70); fly("#w-needs", 3.78, 70); fly("#w-a", 3.86, 70); tl.to("#w-comma", { opacity: 0, duration: 0.15 }, 3.62);
+      tl.to("#w-cut", { x: 887, duration: 0.7, ease: "expo.inOut" }, 3.75);
+
+      // 3. and yes, we make the cut.
+      tl.to("#w-cut", { x: 1377, duration: 0.6, ease: "expo.inOut" }, 5.25);
+      appear("#w-and", 379, 5.5); appear("#w-yes", 570, 5.64); appear("#w-we", 769, 5.78); appear("#w-make", 928, 5.92); appear("#w-the", 1205, 6.06);
+      tl.fromTo("#dot", { x: 1530, y: Y + 84, scale: 0, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 6.2);
+      // 4. "we make" stays, the full stop becomes the pointer
+      ["#w-and", "#w-yes", "#w-the", "#w-cut"].forEach((id, i) => tl.to(id, { opacity: 0, filter: "blur(10px)", duration: 0.22, ease: "power2.in" }, 6.75 + i * 0.03));
+      tl.to("#w-we", { x: 190, duration: 0.75, ease: "expo.inOut" }, 6.85); tl.to("#w-make", { x: 349, duration: 0.75, ease: "expo.inOut" }, 6.85);
+      tl.to("#dot", { x: 700, y: 534, duration: 0.75, ease: "expo.inOut" }, 6.85);
+      const list = ["Reels", "Podcast clips", "Explainers", "Brand films", "Founder stories", "Motion graphics", "Product films", "Culture series"], STEP = 8.2;
+      const wheel = $("#wheel"), wi = [];
+      for (let i = -4; i < 13; i++) { const e = document.createElement("div"); e.className = "wi"; e.dataset.layoutAllowOverflow = ""; e.dataset.layoutAllowOverlap = ""; e.textContent = list[(i + 16) % 8]; wheel.appendChild(e); gsap.set(e, { rotation: i * STEP }); wi.push([i, e]); }
+      wi.forEach(([i, e]) => tl.fromTo(e, { opacity: 0 }, { opacity: i === 0 ? 1 : 0.26, duration: 0.5, ease: "power2.out" }, 7.45 + Math.abs(i) * 0.05));
+      tl.fromTo(wheel, { rotation: 5 }, { rotation: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, 7.45);
+      for (let p = 1; p <= 7; p++) {
+        const t = 7.62 + p * 0.48;
+        tl.to(wheel, { rotation: -p * STEP, duration: 0.38, ease: "power3.inOut" }, t);
+        wi.forEach(([i, e]) => { if (i === p) tl.to(e, { opacity: 1, duration: 0.2 }, t + 0.14); if (i === p - 1) tl.to(e, { opacity: 0.26, duration: 0.2 }, t + 0.1); });
+      }
+      tl.to(["#w-we", "#w-make", "#dot", "#wheel"], { opacity: 0, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 11.4);
+
+      // 5. the work, turning
+      const R = 620;
+      $$(".card").forEach((c, i) => gsap.set(c, { transform: `rotateY(${i * 45}deg) translateZ(${R}px)` }));
+      tl.fromTo("#ring", { y: 1250, rotationX: -8, rotationZ: 10 }, { y: -14, rotationX: -7, rotationZ: 0, duration: 1.3, ease: "expo.out" }, 11.5);
+      tl.set("#stage", { opacity: 0 }, 0); tl.set("#stage", { opacity: 1 }, 11.45);
+      tl.fromTo("#tilt", { rotationY: 70 }, { rotationY: -285, duration: 5.6, ease: "power1.out" }, 11.5);
+      tl.to("#ring", { y: -1250, rotationZ: -6, duration: 0.75, ease: "power3.in" }, 16.2);
+      tl.set("#stage", { opacity: 0 }, 17);
+
+      // 6. clips on a timeline become the symbol
+      const rects = [[9,0,27,10],[0,10,9,26],[36,10,9,26],[9,36,36,8],[36,44,9,18],[58,0,27,10],[49,10,9,26],[85,10,9,26],[49,36,36,8],[49,44,9,18]];
+      const K = 4.2, OX = 960 - 47 * K, OY = 520 - 31 * K, sym = $("#sym");
+      rects.forEach(([x, y, w, h], i) => {
+        const e = document.createElement("div"); e.className = "abs px"; e.style.width = w + "px"; e.style.height = h + "px"; e.style.transformOrigin = "0 0"; sym.appendChild(e);
+        // start: a row of clips along the middle (in symbol units)
+        const sx = 47 - 46 + i * 9.6, sw = 7 / w, sh = 7 / h, a = (i / 10) * Math.PI * 2;
+        tl.fromTo(e, { x: sx - 3.5, y: 27.5, scaleX: sw, scaleY: sh, opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, 16.8 + i * 0.03);
+        tl.set(e, { x: sx - 3.5, y: 27.5, scaleX: sw, scaleY: sh }, 0);
+        tl.to(e, { x: 43.5 + Math.cos(a) * 34, y: 27.5 + Math.sin(a) * 34, duration: 0.45, ease: "power2.inOut" }, 17.15 + i * 0.012);
+        tl.to(e, { x, y, scaleX: 1.02, scaleY: 1.02, duration: 0.5, ease: "expo.inOut" }, 17.6 + i * 0.015);
+      });
+      tl.set(sym, { x: OX, y: OY, scale: K }, 0);
+      tl.to("#black", { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 17.1);
+      tl.to("#black", { opacity: 0, duration: 0.8, ease: "power2.inOut" }, 18.25);
+      tl.to(sym, { x: 462, y: 435, scale: 2.02, duration: 0.7, ease: "expo.inOut" }, 18.3);
+      tl.to("#word", { clipPath: "inset(0 0% 0 0)", duration: 0.75, ease: "expo.inOut" }, 18.6);
+      tl.fromTo("#trim", { x: 0, opacity: 0 }, { x: 775, duration: 0.75, ease: "expo.inOut" }, 18.6);
+      tl.to("#trim", { opacity: 1, duration: 0.15 }, 18.6); tl.to("#trim", { opacity: 0, duration: 0.2 }, 19.4);
+      tl.fromTo("#tag", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 19.45);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
