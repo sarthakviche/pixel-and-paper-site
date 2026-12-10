@@ -291,5 +291,9 @@ dialog::backdrop{background:#030504}
 .pmid{grid-template-columns:minmax(0,1fr)}.pmid>.rnd{display:none}
 .strip{height:54px}#p-back,#p-fwd{display:none}
 }
+@media(max-width:400px){
+.logo{padding-inline:13px;gap:7px}.logo svg{width:27px;height:18px}.logo span{font-size:21px}
+.head .pill{padding-left:14px;gap:8px}.head .pill i{width:32px;height:32px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(hover:none){#cur{display:none}}
