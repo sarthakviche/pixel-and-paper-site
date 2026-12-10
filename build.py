@@ -3,12 +3,12 @@
 python build.py          index.html        preview, with the New website / New brand / Current tabs
                          public/index.html the real website, ready to deploy
 
-Before launch, fill in the two settings below and run it again.
+Fill in FORM_ENDPOINT below and run it again to connect the contact form.
 """
 import pathlib, re, shutil
 
 FORM_ENDPOINT = ""   # where the contact form sends to, e.g. a Formspree address
-SITE_URL = ""        # e.g. https://pixelandpaper.in  (used for link previews)
+SITE_URL = "https://pixel8paper.vercel.app"   # used for link previews
 
 here = pathlib.Path(__file__).parent
 read = lambda n: (here / "src" / n).read_text(encoding="utf-8")
@@ -29,8 +29,8 @@ meta = f"""<title>{TITLE.replace("&", "&amp;")}</title>
 <meta property="og:description" content="{ABOUT}">
 <meta property="og:image" content="{SITE_URL}/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">"""
-if not SITE_URL or not FORM_ENDPOINT:
-    meta += '\n<meta name="robots" content="noindex">'   # hidden from Google until both settings are filled in
+if not SITE_URL:
+    meta += '\n<meta name="robots" content="noindex">'   # hidden from Google until the address is filled in
 live = re.sub(r"<!--preview-->.*?<!--/preview-->\n*", "", page, flags=re.S)
 live = re.sub(r"<title>.*?</title>", lambda m: meta, live, count=1, flags=re.S)
 live = re.sub(r'<meta name="claude:search"[^>]*>\n', "", live)

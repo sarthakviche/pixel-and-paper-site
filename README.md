@@ -14,11 +14,14 @@ git switch version-1     # go back to version 1
 git switch main          # return to version 2
 ```
 
-## Switch the live website
+## The live website
 
-Once this repository is connected to the Vercel project, open the project's
-Settings > Environments > Production and set the branch to `main` for version 2
-or `version-1` for version 1, then redeploy.
+https://pixel8paper.vercel.app is the Vercel project `pnp-portolio-web`. From this folder:
+
+```
+vercel rollback dpl_G5AwpKYkJk5fLSCajCjgR2QM4YjW    # put version 1 live again
+vercel deploy --prod                                # put the current branch live
+```
 
 ## Run it
 
@@ -29,8 +32,7 @@ or `version-1` for version 1, then redeploy.
 
 Edit the files in `src/`, then run `python build.py` to rebuild `public/index.html`.
 
-Before launch, fill in `FORM_ENDPOINT` and `SITE_URL` at the top of `build.py`.
-Until both are set, the contact form tells visitors it isn't connected and the
-site asks Google not to list it.
+To connect the contact form, set `FORM_ENDPOINT` at the top of `build.py`, rebuild and
+deploy. Until then the form tells visitors nothing was sent.
 
 `showreel/` is the editable source of the showreel video (HyperFrames).
