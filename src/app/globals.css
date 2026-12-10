@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Fonts ─────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "PixeloidSans";
+  src: url("/fonts/PixeloidSans.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PixeloidSansBold";
+  src: url("/fonts/PixeloidSansBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PixeloidMono";
+  src: url("/fonts/PixeloidMono.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OCRAExtended";
+  src: url("/fonts/OCRAEXT.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Global Resets ────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0a0f0a;
+  color: #e8e8d8;
+  font-family: "PixeloidSans", monospace;
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0f0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a3d2a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d5a3d;
+}
+
+/* ── Utility Layer ────────────────────────────────────────────────────────── */
+@layer utilities {
+  .font-pixeloid {
+    font-family: "PixeloidSans", monospace;
+  }
+
+  .font-pixeloid-bold {
+    font-family: "PixeloidSansBold", monospace;
+  }
+
+  .font-pixeloid-mono {
+    font-family: "PixeloidMono", monospace;
+  }
+
+  .font-ocra {
+    font-family: "OCRAExtended", "OCR A Extended", "OCR-A", "Courier New", monospace;
+    letter-spacing: 0.03em;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Hero background gradient glow layers */
+  .hero-glow-tl {
+    background: radial-gradient(
+      ellipse 60% 50% at 10% 15%,
+      rgba(34, 80, 34, 0.55) 0%,
+      transparent 70%
+    );
+  }
+
+  .hero-glow-br {
+    background: radial-gradient(
+      ellipse 50% 40% at 90% 85%,
+      rgba(25, 60, 25, 0.45) 0%,
+      transparent 65%
+    );
+  }
+
+  .hero-glow-center {
+    background: radial-gradient(
+      ellipse 40% 35% at 55% 55%,
+      rgba(20, 55, 20, 0.2) 0%,
+      transparent 70%
+    );
+  }
+
+  .bg-grid-pattern {
+    background-size: 16px 16px;
+    background-image: 
+      linear-gradient(to right, rgba(8, 13, 8, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(8, 13, 8, 0.04) 1px, transparent 1px);
+  }
+}
+
+/* ── Video block hover play overlay ──────────────────────────────────────── */
+.video-block video {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Remove outline on video elements when focused via keyboard */
+.video-block:focus-within {
+  outline: 2px solid rgba(74, 140, 74, 0.6);
+  outline-offset: 2px;
+}
