@@ -401,7 +401,7 @@ const show=()=>{const h=location.hash.slice(1)||'site',v=views.includes(h)?h:'si
   if(pages.includes(page))who(page);
   const el=spots.includes(h)&&document.getElementById(h);
   if(el)el.scrollIntoView({behavior:calm?'auto':'smooth'});else scrollTo({top:0,behavior:'instant'})};
-addEventListener('hashchange',()=>{document.startViewTransition&&!calm&&!spots.includes(location.hash.slice(1))?document.startViewTransition(show):show()});
+addEventListener('hashchange',()=>{if(!document.startViewTransition||calm||document.hidden||spots.includes(location.hash.slice(1)))return show();const vt=document.startViewTransition(show);[vt.ready,vt.finished].forEach(p=>p.catch(()=>{}))});
 
 /* loops play only on screen */
 const see=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm?go(e.target):e.target.pause()),{threshold:.2});
