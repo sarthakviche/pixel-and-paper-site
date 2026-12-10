@@ -96,7 +96,7 @@ setInterval(()=>{if(dlg.open&&pv.readyState>1){try{ax.filter='blur(3px) saturate
 /* contact */
 $$('#form .seg button').forEach(b=>b.onclick=()=>who(b.dataset.w));
 $('#form').onsubmit=async e=>{e.preventDefault();const f=e.target,out=$('#f-out'),to=f.dataset.endpoint,b=f.querySelector('[type=submit]');
-  if(!to){out.textContent='This form isn’t connected yet, so nothing was sent.';return}
+  if(!to){const m=`Hi Pixel & Paper, I’m ${$('#f-name').value.trim()} (${$('#form .seg [aria-pressed=true]').textContent.replace('I’m ','')}).\n\n${$('#f-msg').value.trim()||'I’d like to start a project.'}\n\nEmail: ${$('#f-mail').value.trim()}`;const w='https://wa.me/918788502618?text='+encodeURIComponent(m),a=document.createElement('a');window.open(w,'_blank','noopener');a.href='mailto:sarthakviche@gmail.com?subject='+encodeURIComponent('New project: '+$('#f-name').value.trim())+'&body='+encodeURIComponent(m);a.textContent='send it by email';out.replaceChildren('Press send in WhatsApp to reach us. No WhatsApp? You can ',a,' instead.');return}
   b.disabled=true;out.textContent='Sending…';
   try{const r=await fetch(to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({type:$('#form .seg [aria-pressed=true]').textContent,name:$('#f-name').value,email:$('#f-mail').value,message:$('#f-msg').value})});if(!r.ok)throw 0;f.reset();out.textContent='Got it. We’ll reply by email.'}
   catch{out.textContent='That didn’t send. Please try again.'}

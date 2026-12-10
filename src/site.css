@@ -172,11 +172,20 @@ form textarea{min-height:88px;resize:vertical}
 form .pill{justify-content:space-between}
 form output{font-size:16px;color:var(--glow)}
 form output:empty{display:none}
-.foot{padding:40px max(5vw,18px) 0;overflow:hidden;border-top:1px solid var(--line)}
-.foot nav{display:flex;gap:26px;flex-wrap:wrap;color:var(--dim)}
+form output a{text-decoration:underline;text-underline-offset:3px}
+form .note{margin:-8px 0 0;font-size:15px;color:var(--dim)}
+.reach{list-style:none;margin:clamp(28px,3.4vw,48px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:24px 56px}
+.reach li{display:grid;justify-items:start;align-content:start}
+.reach b{font-weight:500;font-size:18px;margin-bottom:4px}
+.reach a{min-height:44px;display:flex;align-items:center;color:var(--dim);font-size:18px;transition:color .3s}
+.reach a:hover{color:var(--glow)}
+::selection{background:var(--glow);color:var(--ink)}
+.foot{padding:28px max(5vw,18px) clamp(16px,2vw,36px);overflow:hidden;border-top:1px solid var(--line)}
+.foot .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 48px}
+.foot nav{display:flex;gap:0 26px;flex-wrap:wrap;color:var(--dim)}
 .foot nav a{min-height:44px;display:flex;align-items:center}
 .foot nav a:hover{color:#fff}
-.foot .huge{font:italic 400 clamp(80px,22vw,380px)/.86 "Instrument Serif",Georgia,serif;letter-spacing:-.03em;white-space:nowrap;margin:26px 0 -.12em;text-align:center;color:#16211C}
+.foot .huge{font:italic 400 clamp(60px,21vw,400px)/1.12 "Instrument Serif",Georgia,serif;letter-spacing:-.03em;white-space:nowrap;margin:12px -5vw 0;text-align:center;background:linear-gradient(#4FA37F 22%,#12291F 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* play cursor */
 #cur{position:fixed;left:-46px;top:-46px;z-index:50;width:92px;height:92px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:500;font-size:16px;pointer-events:none;opacity:0;scale:.4;transition:opacity .25s,scale .45s var(--ease)}
