@@ -81,7 +81,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)
 const toggle=()=>pv.paused?go(pv):pv.pause(),skip=s=>{pv.currentTime=clamp(pv.currentTime+s,0,pv.duration||0);ui()},mute=()=>{pv.muted=!pv.muted};
 const full=()=>document.fullscreenElement?document.exitFullscreen():pl.requestFullscreen?.().catch(()=>{});
 if(!document.fullscreenEnabled)$('#p-full').hidden=true;
-['play','pause','volumechange'].forEach(x=>pv.addEventListener(x,state));['timeupdate','loadedmetadata'].forEach(x=>pv.addEventListener(x,ui));pv.addEventListener('ended',()=>load(at+1));pv.onclick=toggle;
+['play','pause','volumechange'].forEach(x=>pv.addEventListener(x,state));['timeupdate','loadedmetadata'].forEach(x=>pv.addEventListener(x,ui));pv.addEventListener('ended',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});dlg.close()});pv.onclick=toggle;
 $('#p-play').onclick=toggle;$('#p-back').onclick=()=>skip(-5);$('#p-fwd').onclick=()=>skip(5);$('#p-mute').onclick=mute;$('#p-full').onclick=full;$('#p-prev').onclick=()=>load(at-1);$('#p-next').onclick=()=>load(at+1);$('#p-x').onclick=()=>dlg.close();
 $('#p-rate').onclick=()=>{const r=[1,1.5,2],n=r[(r.indexOf(pv.playbackRate)+1)%3];pv.playbackRate=n;$('#p-rate').textContent=n+'×'};
 dlg.addEventListener('keydown',e=>{const k=e.key;if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();skip(k==='ArrowLeft'?-5:5)}else if(k==='m'||k==='M')mute();else if((k==='f'||k==='F')&&document.fullscreenEnabled)full()});
